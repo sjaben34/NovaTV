@@ -14,6 +14,9 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -94,7 +97,7 @@ fun ChannelCard(c: Channel, nowTitle: String?, fav: Boolean, rec: Boolean, onCli
             if (rec) Badge("REC", Pink)
         }
         Icon(
-            if (fav) androidx.compose.material.icons.Icons.Default.Favorite else androidx.compose.material.icons.Icons.Default.FavoriteBorder,
+            if (fav) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
             null, Modifier.align(Alignment.TopEnd).padding(10.dp).size(20.dp),
             tint = if (fav) Pink else Color.White.copy(0.7f),
         )
