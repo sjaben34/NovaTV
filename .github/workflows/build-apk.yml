@@ -1,0 +1,25 @@
+name: Build APK
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.9
+      - name: Criar keystore de assinatura
+        run: keytool -genkeypair -keystore app/release.jks -storepass novatv123 -keypass novatv123 -alias nova -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Nova TV"
+      - name: Compilar APK release
+        run: gradle assembleRelease --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NovaTV-apk
+          path: app/build/outputs/apk/release/*.apk
